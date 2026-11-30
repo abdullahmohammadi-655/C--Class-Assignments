@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const data = [1,2,3,4,5,6,6,7,7,8,8];
+        let currentPage= 1;
+        const pageSize = 3
+        
+        console.log(pageSize)
+        const pagination = (data, currentPage, pageSize) =>{
+                    const startIndex = (currentPage - 1) * pageSize;
+                    const endIdnex = startIndex + pageSize;
+                    return data.slice(startIndex, endIdnex);
+        }
+
+      const currentPageData =  pagination(data, currentPage, pageSize);
+       console.log(currentPageData)
+       const button = document.createElement('button');
+       button.innerHTML = "increment";
+       button.classList.add("btn");
+       document.querySelector("body").append(button);
+       document.querySelector('.btn').addEventListener("click",() =>{
+              currentPage++;
+              const recent = pagination(data, currentPage, pageSize);
+              console.log(recent)
+       })
+    </script>
+</body>
+</html>
